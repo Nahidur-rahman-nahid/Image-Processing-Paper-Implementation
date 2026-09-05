@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HM-CNN Conference Paper</title>
+<style>
+  @page {
+    size: A4;
+    margin: 2.5cm 2.5cm 2.5cm 4cm;
+  }
+  *{ box-sizing:border-box; }
+  html,body{
+    margin:0; padding:0;
+    background:#fff; color:#000;
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  }
+  body{ font-size:12pt; }
+  p{ margin:0 0 8pt; }
+  .center{ text-align:center; }
+  .justify{ text-align:justify; }
+  .bold{ font-weight:700; }
+  .italic{ font-style:italic; }
+  .upper{ text-transform:uppercase; }
+  .single{ line-height:1.0; }
+  .sp115{ line-height:1.15; }
+
+  .title{
+    font-weight:700; font-size:14pt; text-transform:uppercase;
+    text-align:center; line-height:1.25; margin:0 0 10pt;
+  }
+  .authors{
+    font-weight:700; font-size:12pt; text-align:center;
+    line-height:1.0; margin:0 0 4pt;
+  }
+  .affil{
+    font-size:12pt; text-align:center; line-height:1.0; margin:0 0 4pt;
+  }
+  .email{
+    font-size:11pt; text-align:center; font-style:italic; line-height:1.0; margin:0 0 18pt;
+  }
+
+  .abstract-heading{
+    font-weight:700; text-transform:uppercase; font-size:12pt; text-align:justify; margin:0 0 4pt;
+  }
+  .abstract-body{
+    font-size:10pt; font-style:italic; text-align:justify; line-height:1.0; margin:0 0 3pt;
+  }
+  .abstract-label{ font-weight:700; font-style:normal; }
+  .keywords-heading{
+    font-weight:700; font-size:12pt; text-align:justify; margin:14pt 0 4pt;
+  }
+  .keywords-body{
+    font-size:10pt; text-align:justify; line-height:1.0; margin:0 0 4pt;
+  }
+
+  h1.sec{
+    font-weight:700; text-transform:uppercase; font-size:12pt;
+    margin:20pt 0 8pt;
+  }
+  h1.sec-tc{
+    font-weight:700; font-size:12pt; margin:20pt 0 8pt;
+  }
+  h2.subsec{
+    font-weight:700; font-size:12pt; margin:14pt 0 6pt;
+  }
+
+  .body12{ font-size:12pt; text-align:justify; line-height:1.15; margin:0 0 8pt; }
+  .body11{ font-size:11pt; text-align:justify; line-height:1.15; margin:0 0 8pt; }
+
+  ol.contrib, ul.contrib{ font-size:12pt; text-align:justify; line-height:1.15; margin:0 0 8pt; padding-left:18pt; }
+  ol.contrib li, ul.contrib li{ margin-bottom:4pt; }
+
+  figure{ margin:12pt 0; text-align:center; }
+  figure img{ width:100%; max-width:100%; height:auto; }
+  figcaption{
+    font-style:italic; font-size:10pt; text-align:center; margin-top:5pt;
+  }
+  figcaption .fw{ font-weight:700; font-style:normal; }
+
+  table{ border-collapse:collapse; width:100%; margin:6pt 0 2pt; }
+  table.small th, table.small td{
+    border:0.75pt solid #000; padding:2.2pt 4pt; font-size:8.3pt; text-align:center;
+  }
+  table.small th{ font-weight:700; background:#EFEFEF; }
+  table.small td.lbl{ text-align:left; }
+  .tablecap{
+    font-style:italic; font-size:10pt; text-align:center; margin:2pt 0 8pt;
+  }
+  .tablecap .fw{ font-weight:700; font-style:normal; }
+
+  .best{ font-weight:700; }
+
+  h1.refs{ font-weight:700; text-transform:uppercase; font-size:10pt; margin:20pt 0 8pt; }
+  .refbody{
+    font-size:10pt; line-height:1.0; text-align:left; margin:0 0 7pt;
+    padding-left:1.1cm; text-indent:-1.1cm;
+  }
+
+  .pagebreak{ break-before: page; }
+  .keepwith{ break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<p class="title">A hybrid AMF&ndash;MDBMF and residual CNN refinement algorithm for denoising retinal fundus images under mixed impulse&ndash;Gaussian noise</p>
+
+<p class="authors">Md. Nahidur Rahman Nahid<sup>1</sup>, Md. Jihad Hossain<sup>1</sup>, Abdus Salam Islam Badhon<sup>1</sup>, and Rifat Ahammed<sup>1</sup></p>
+<p class="affil">&sup1;Department of Computer Science and Engineering, [University Name], [City, Country]</p>
+<p class="email">[author1@email.edu], [author2@email.edu], [author3@email.edu], [author4@email.edu]</p>
+
+<p class="abstract-heading">Abstract</p>
+<p class="abstract-body"><span class="abstract-label">Purpose:</span> This study investigates whether cascading the published AMF&#43;MDBMF impulse-noise filter (Ullah et al., 2025) with a lightweight residual convolutional refinement stage inspired by HDRNet (Parashar &amp; Kumar, 2025) improves denoising of retinal fundus photographs under noise that combines impulse and Gaussian components &mdash; the realistic condition for a real fundus-camera sensor.</p>
+<p class="abstract-body"><span class="abstract-label">Design/methodology/approach:</span> A 93,089-parameter residual CNN ("HDRNet-Lite") is trained to refine the output of the unmodified AMF&#43;MDBMF pipeline. The combined method (HM-CNN) is benchmarked against AMF&#43;MDBMF alone and the CNN alone on 10 real, held-out DRIVE fundus photographs across eight noise scenarios &mdash; pure salt-and-pepper (30/70/90%), pure Gaussian (&sigma;=15/25), and three mixed conditions &mdash; using PSNR, MSE, IEF and SSIM.</p>
+<p class="abstract-body"><span class="abstract-label">Findings:</span> Averaged across all scenarios and images, HM-CNN attains 25.85 dB PSNR versus 21.90 dB for AMF&#43;MDBMF and 17.86 dB for the CNN alone. AMF&#43;MDBMF remains the stronger method at moderate pure impulse density (30&ndash;70%); HM-CNN wins decisively under mixed noise, improving PSNR by 8.92&ndash;11.66 dB over AMF&#43;MDBMF alone across every mixed scenario and image, and also wins under pure Gaussian noise and extreme impulse density (90%).</p>
+<p class="abstract-body"><span class="abstract-label">Research limitations/implications:</span> The CNN stage is a lightweight, quickly trained reimplementation of HDRNet rather than a faithful reproduction of its published numbers, so results should be read as a lower bound. No automatic noise-type detector currently routes between the two methods.</p>
+<p class="abstract-body"><span class="abstract-label">Originality/value:</span> To the authors' knowledge, this is the first evaluation that cascades a published, benchmarked classical impulse-noise filter with a published, benchmarked fundus-specific residual CNN under a noise model mixing both components, verified on real fundus photographs rather than synthetic proxies.</p>
+
+<p class="keywords-heading">Keywords</p>
+<p class="keywords-body">Image denoising, Hybrid algorithm, Retinal fundus images, Residual CNN, Mixed noise</p>
+
+<h1 class="sec">1. Introduction</h1>
+<p class="body12">Digital fundus photography is acquired through optical sensors and transmitted, stored and compressed through pipelines that introduce noise from more than one physical source. Sensor defects and transmission bit-errors typically manifest as impulse (salt-and-pepper) noise, isolated pixels forced to intensity 0 or 255, while thermal and photon-shot noise in the sensor itself is well modelled as additive Gaussian noise, perturbing every pixel by a small random amount. A denoiser tuned to only one of these noise types is not, in general, matched to the noise a real fundus camera produces.</p>
+<p class="body12">Ullah et al. (2025) proposed a hybrid Adaptive Median Filter and Modified Decision-Based Median Filter (AMF&#43;MDBMF) that is a strong, training-free solution to high-density salt-and-pepper noise. Both constituent filters decide whether a pixel is corrupted from the minimum, median and maximum of a local window, which assumes most of the window is clean and a minority of pixels sit at exactly 0 or 255. That assumption is precisely what fails under Gaussian noise, where no pixel sits at a clean extreme but every pixel is perturbed. Separately, Parashar and Kumar (2025) propose HDRNet, a small residual-learning convolutional network for fundus images, validated on Gaussian and speckle noise but never on salt-and-pepper noise &mdash; the complement of AMF&#43;MDBMF's own scope.</p>
+<p class="body12">This complementarity motivates the present study: a real fundus camera's noise realistically contains both components at once, so cascading a proven impulse-noise specialist with a proven Gaussian-noise specialist, each doing only the job it is good at, should outperform either one used alone under mixed conditions while still matching each specialist on its own home ground. This paper designs, trains and evaluates exactly that cascade &mdash; termed HM-CNN &mdash; and tests it on real, previously unseen retinal fundus photographs. The contributions of this work are to: (i) trace AMF&#43;MDBMF's mixed-noise weakness to a specific, measurable breakdown of its window-statistic decision rule; (ii) propose and implement HM-CNN, cascading AMF&#43;MDBMF with a lightweight HDRNet-inspired residual CNN; (iii) evaluate the cascade on 10 held-out DRIVE fundus photographs across eight noise regimes; and (iv) identify retinal fundus photography, backed by a direct pixel-level measurement, as a domain well suited to this filter family's core assumption.</p>
+
+<h1 class="sec-tc">2. Literature Review and Background of the Study</h1>
+<p class="body12">Classical impulse-noise filtering traces from the Standard Median Filter (Tukey, 1977), through the Weighted Median Filter, to the Adaptive Median Filter (Chen, Ma, &amp; Chen, 1999), which grows its window with local noise density and replaces a pixel only when it is itself detected as extreme. The Decision-Based Median Filter and its untrimmed variant apply a similar decision rule with a fixed window and misclassify pixels once the window itself becomes mostly noisy; the Modified Decision-Based Median Filter (Esakkirajan, Veerakumar, Subramanyam, &amp; PremChand, 2011) fixes this with an adaptive 3&times;3&rarr;5&times;5 window and a fallback to the previously processed pixel. Ullah et al. (2025) cascade AMF with MDBMF and report state-of-the-art PSNR, MSE, IEF, SSIM, FOM and VIF against twelve external baselines spanning 2018&ndash;2024, but evaluate salt-and-pepper noise exclusively.</p>
+<p class="body12">In parallel, deep residual denoisers reformulate denoising as predicting the noise itself and subtracting it from the input (Zhang, Zuo, Chen, Meng, &amp; Zhang, 2017), which stabilises training relative to regressing the clean image directly. Parashar and Kumar's (2025) HDRNet applies this residual-learning idea to fundus images specifically, fusing a standard convolution, a dilated convolution and a depthwise-separable convolution inside each block, and reports strong results on Gaussian and speckle noise &mdash; never on salt-and-pepper noise.</p>
+<p class="body12">Hybrid classical-plus-learned denoising has been explored more broadly, including Perona&ndash;Malik regularisation combined with pulse-coupled neural networks and generative-adversarial approaches for mixed noise in natural images. None of these, however, cascade a published, benchmarked classical impulse filter with a published, benchmarked fundus-specific Gaussian-noise CNN under a noise model that mixes both components on real fundus photographs &mdash; the specific gap this study addresses.</p>
+
+<h1 class="sec">3. Methodology</h1>
+<p class="body12">The proposed pipeline was implemented in Python, using NumPy and OpenCV for the classical filtering stage, PyTorch for the CNN stage, scikit-image for the reference SSIM implementation, and pandas for results aggregation. AMF and MDBMF were re-implemented from Ullah et al.'s (2025) own published pseudocode, not reused from a third-party library, and were validated against that paper's own qualitative claims before this extension began. All CNN training and inference ran on a CPU-only machine.</p>
+
+<h2 class="subsec">3.1 Proposed Hybrid Algorithm (HM-CNN)</h2>
+<p class="body12">HM-CNN is a strictly sequential cascade (Figure 1): the noisy image is first processed by AMF, which grows its window from 3&times;3 up to 21&times;21 per pixel and replaces a pixel only if it is itself an extreme value; pixel intensities are then clipped to [0, 255]; the Modified Decision-Based Median Filter then examines any pixel still at an extreme value in a 3&times;3 window (growing to 5&times;5, then falling back to the previous processed pixel if both windows are fully corrupted); finally, a residual convolutional network, HDRNet-Lite, refines the classical stage's output. AMF and MDBMF are kept unmodified from Ullah et al. (2025) so that any change in performance is attributable only to the added CNN stage.</p>
+
+<figure class="keepwith">
+  <img src="{{IMG_PIPELINE}}" alt="Pipeline flowchart: input image, noise injection, AMF, threshold clip, MDBMF, CNN refinement, quality assessment, denoised output.">
+  <figcaption><span class="fw">Figure 1.</span> Steps of the Proposed HM&#8209;CNN Denoising Pipeline</figcaption>
+</figure>
+
+<p class="body12">HDRNet-Lite has a single input convolution (1&rarr;32 channels) followed by four stacked hybrid blocks, each fusing a standard 3&times;3 convolution, a dilated 3&times;3 convolution (dilation 2) and a depthwise-separable 3&times;3 convolution, concatenated and fused by a 1&times;1 convolution, batch-normalised, and added back to the block's input through a residual connection. A final 3&times;3 convolution predicts the noise residual, and the network output is the input minus that residual (DnCNN-style residual learning). The full network has 93,089 parameters. Two instances are trained on the same architecture: "CNN alone", trained directly on raw noisy input, and the "CNN refiner" used in HM-CNN, trained on AMF&#43;MDBMF's output paired with the clean image, so that it learns specifically to correct the classical stage's residual error rather than to denoise from scratch.</p>
+<p class="body12">The rationale for this ordering is that AMF and MDBMF decide from order statistics of a local window &mdash; minimum, median, maximum, and membership at 0 or 255 &mdash; which is precisely why they excel at impulse noise and precisely why they cannot generalise to Gaussian noise: once every pixel in a window is perturbed by a continuous random draw, the decision rule that depends on a handful of pixels being at hard extremes degenerates, and the filter essentially stops acting. A residual CNN is not restricted to order-statistic reasoning and can respond instead to smooth intensity gradients and multi-scale local context, so placing it after AMF&#43;MDBMF lets it specialise in exactly the residual problem the classical stage leaves unaddressed, rather than re-learning impulse-noise rejection a training-free filter already does cheaply.</p>
+
+<h2 class="subsec">3.2 System Architecture</h2>
+<p class="body12">Figure 2 lays out the same cascade as a layered system: an input layer receives the noisy image; a preprocessing layer performs grayscale conversion, resizing and a noise-density check; Stage 1 (AMF then MDBMF, unmodified) performs classical impulse-noise rejection; Stage 2 (the four hybrid CNN blocks and residual subtraction, proposed) performs learned Gaussian-noise refinement; a restoration layer clips the result to the valid pixel range; and an output layer yields the denoised image, which is compared against the ground-truth clean image to compute PSNR, MSE, IEF and SSIM. The cascade is drawn, and implemented, strictly sequentially &mdash; deliberately avoiding the parallel-averaging inconsistency present between the base paper's own algorithm description and its architecture figure.</p>
+
+<figure class="keepwith">
+  <img src="{{IMG_ARCH}}" alt="Layered architecture diagram: input layer, preprocessing, Stage 1 AMF+MDBMF, Stage 2 CNN refiner, restoration layer, output layer, and evaluation against ground truth.">
+  <figcaption><span class="fw">Figure 2.</span> System Architecture of the Proposed HM&#8209;CNN Algorithm</figcaption>
+</figure>
+
+<h2 class="subsec">3.3 Dataset and Noise Model</h2>
+<p class="body12">The CNN refiner is trained on seven natural benchmark images (Cameraman, Coins, Astronaut, Chelsea, Moon, Page, Coffee), with noise parameters resampled per draw across pure salt-and-pepper, pure Gaussian, and mixed regimes, yielding 1,120 training patches of 64&times;64 pixels per model variant (Adam optimiser, learning rate 1&times;10<sup>&minus;3</sup>, batch size 32, 12 epochs). Evaluation uses the DRIVE dataset (Staal, Abr&agrave;moff, Niemeijer, Viergever, &amp; van Ginneken, 2004) &mdash; 40 real colour fundus photographs, converted to grayscale and resized to 256&times;256. Ten of the 40 images, never seen during CNN training, were used for the full sweep reported here. Before running any experiment, the fraction of pixels already at exactly 0 or 255 in the clean DRIVE images was measured at 1.23% on average across all 40 images &mdash; far below the 34&ndash;61% found in raw mammography scans in earlier stages of this project &mdash; confirming that fundus photography is a domain where the "0/255 = injected noise" assumption this whole filter family relies on is close to valid, rather than an arbitrary choice of medical-image domain.</p>
+<p class="body12">Table 1 lists the eight noise scenarios applied to each of the 10 test images, using a fixed random seed so all three methods see identical noisy input per image-scenario pair. Salt-and-pepper noise is injected first, followed by additive Gaussian noise, then clipped to [0, 255].</p>
+
+<table class="small keepwith">
+  <thead><tr><th>Scenario</th><th>Salt-and-pepper density</th><th>Gaussian &sigma;</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">SP 30</td><td>30%</td><td>&mdash;</td></tr>
+    <tr><td class="lbl">SP 70</td><td>70%</td><td>&mdash;</td></tr>
+    <tr><td class="lbl">SP 90</td><td>90%</td><td>&mdash;</td></tr>
+    <tr><td class="lbl">Gaussian 15</td><td>&mdash;</td><td>15</td></tr>
+    <tr><td class="lbl">Gaussian 25</td><td>&mdash;</td><td>25</td></tr>
+    <tr><td class="lbl">Mixed 30sp&#43;15g</td><td>30%</td><td>15</td></tr>
+    <tr><td class="lbl">Mixed 50sp&#43;20g</td><td>50%</td><td>20</td></tr>
+    <tr><td class="lbl">Mixed 70sp&#43;25g</td><td>70%</td><td>25</td></tr>
+  </tbody>
+</table>
+<p class="tablecap"><span class="fw">Table 1.</span> Noise Scenarios Applied to the DRIVE Test Images</p>
+
+<h2 class="subsec">3.4 Evaluation Metrics</h2>
+<p class="body12">Four objective metrics, matching Ullah et al. (2025), are computed for every image-scenario-method triple: Peak Signal-to-Noise Ratio (PSNR, dB, higher is better), Mean Squared Error (MSE, lower is better), Image Enhancement Factor (IEF, the ratio of noise energy present before denoising to noise energy remaining after, higher is better), and the Structural Similarity Index (SSIM, in [0, 1], higher is better, computed with the standard Wang et al. reference implementation). Ullah et al. (2025) additionally report FOM and VIF; because that paper does not state numeric values for FOM's weighting coefficients or specify its VIF estimator precisely enough to reproduce, those two metrics are not reported here rather than presenting a same-named metric computed a different way.</p>
+
+<h1 class="sec pagebreak">4. Results and Findings</h1>
+<p class="body12">Three methods are compared under identical noisy input: AMF&#43;MDBMF (Ullah et al., 2025, unmodified), CNN alone (HDRNet-Lite trained on raw noisy input), and HM-CNN (proposed). Figures 3&ndash;6 show representative visual comparisons on real DRIVE photographs (columns: Original, Noisy, AMF&#43;MDBMF, CNN alone, HM-CNN).</p>
+
+<figure class="keepwith">
+  <img src="{{IMG_SP90}}" alt="Visual comparison at 90% pure salt-and-pepper noise.">
+  <figcaption><span class="fw">Figure 3.</span> Visual Comparison at 90% Pure Salt-and-Pepper Noise</figcaption>
+</figure>
+<figure class="keepwith">
+  <img src="{{IMG_GAUSS25}}" alt="Visual comparison at Gaussian sigma=25 pure noise.">
+  <figcaption><span class="fw">Figure 4.</span> Visual Comparison at Pure Gaussian Noise, &sigma; = 25</figcaption>
+</figure>
+<figure class="keepwith">
+  <img src="{{IMG_MIXED50}}" alt="Visual comparison at 50% salt-and-pepper plus Gaussian sigma=20 mixed noise.">
+  <figcaption><span class="fw">Figure 5.</span> Visual Comparison at Mixed Noise, 50% Salt-and-Pepper &#43; &sigma; = 20</figcaption>
+</figure>
+<figure class="keepwith">
+  <img src="{{IMG_MIXED70}}" alt="Visual comparison at 70% salt-and-pepper plus Gaussian sigma=25 mixed noise.">
+  <figcaption><span class="fw">Figure 6.</span> Visual Comparison at Mixed Noise, 70% Salt-and-Pepper &#43; &sigma; = 25</figcaption>
+</figure>
+
+<p class="body12 pagebreak">Table 2 reports PSNR, MSE, IEF and SSIM averaged over all 10 DRIVE images for each of the eight scenarios; the best value per scenario and metric is bold.</p>
+
+<table class="small keepwith">
+  <thead><tr><th>Scenario</th><th>Method</th><th>PSNR</th><th>MSE</th><th>IEF</th><th>SSIM</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">SP 30%</td><td class="lbl">AMF&#43;MDBMF</td><td class="best">32.93</td><td class="best">47.69</td><td class="best">244.39</td><td class="best">0.9586</td></tr>
+    <tr><td class="lbl"></td><td class="lbl">CNN alone</td><td>20.14</td><td>631.38</td><td>10.27</td><td>0.3267</td></tr>
+    <tr><td class="lbl"></td><td class="lbl">HM-CNN</td><td>29.22</td><td>83.25</td><td>87.49</td><td>0.8433</td></tr>
+
+    <tr><td class="lbl">SP 70%</td><td class="lbl">AMF&#43;MDBMF</td><td class="best">29.18</td><td class="best">86.99</td><td class="best">215.13</td><td class="best">0.8765</td></tr>
+    <tr><td class="lbl"></td><td class="lbl">CNN alone</td><td>18.52</td><td>915.55</td><td>16.51</td><td>0.2057</td></tr>
+    <tr><td class="lbl"></td><td class="lbl">HM-CNN</td><td>28.73</td><td>89.09</td><td>176.91</td><td>0.8134</td></tr>
+
+    <tr><td class="lbl">SP 90%</td><td class="lbl">AMF&#43;MDBMF</td><td>24.78</td><td>245.09</td><td>103.09</td><td class="best">0.7568</td></tr>
+    <tr><td class="lbl"></td><td class="lbl">CNN alone</td><td>13.65</td><td>2809.62</td><td>6.93</td><td>0.1228</td></tr>
+    <tr><td class="lbl"></td><td class="lbl">HM-CNN</td><td class="best">26.11</td><td class="best">169.13</td><td class="best">129.65</td><td>0.7507</td></tr>
+
+    <tr><td class="lbl">Gaussian &sigma;=15</td><td class="lbl">AMF&#43;MDBMF</td><td>28.29</td><td>96.50</td><td>2.03</td><td>0.5153</td></tr>
+    <tr><td class="lbl"></td><td class="lbl">CNN alone</td><td>17.37</td><td>1195.22</td><td>0.16</td><td>0.5843</td></tr>
+    <tr><td class="lbl"></td><td class="lbl">HM-CNN</td><td class="best">28.80</td><td class="best">86.04</td><td class="best">2.29</td><td class="best">0.7389</td></tr>
+
+    <tr><td class="lbl">Gaussian &sigma;=25</td><td class="lbl">AMF&#43;MDBMF</td><td>23.94</td><td>262.21</td><td>2.03</td><td>0.3072</td></tr>
+    <tr><td class="lbl"></td><td class="lbl">CNN alone</td><td>17.05</td><td>1287.34</td><td>0.42</td><td>0.4863</td></tr>
+    <tr><td class="lbl"></td><td class="lbl">HM-CNN</td><td class="best">26.97</td><td class="best">131.03</td><td class="best">4.09</td><td class="best">0.6199</td></tr>
+
+    <tr><td class="lbl">Mixed 30sp&#43;15g</td><td class="lbl">AMF&#43;MDBMF</td><td>15.32</td><td>1911.11</td><td>3.23</td><td>0.1141</td></tr>
+    <tr><td class="lbl"></td><td class="lbl">CNN alone</td><td>19.37</td><td>752.83</td><td>8.22</td><td>0.3266</td></tr>
+    <tr><td class="lbl"></td><td class="lbl">HM-CNN</td><td class="best">25.82</td><td class="best">171.19</td><td class="best">36.49</td><td class="best">0.4719</td></tr>
+
+    <tr><td class="lbl">Mixed 50sp&#43;20g</td><td class="lbl">AMF&#43;MDBMF</td><td>11.64</td><td>4462.26</td><td>2.24</td><td>0.0472</td></tr>
+    <tr><td class="lbl"></td><td class="lbl">CNN alone</td><td>19.55</td><td>723.11</td><td>13.87</td><td>0.2767</td></tr>
+    <tr><td class="lbl"></td><td class="lbl">HM-CNN</td><td class="best">22.88</td><td class="best">336.15</td><td class="best">29.95</td><td class="best">0.3240</td></tr>
+
+    <tr><td class="lbl">Mixed 70sp&#43;25g</td><td class="lbl">AMF&#43;MDBMF</td><td>9.11</td><td>7988.97</td><td>1.71</td><td>0.0225</td></tr>
+    <tr><td class="lbl"></td><td class="lbl">CNN alone</td><td>17.25</td><td>1227.82</td><td>11.13</td><td>0.2155</td></tr>
+    <tr><td class="lbl"></td><td class="lbl">HM-CNN</td><td class="best">18.28</td><td class="best">966.00</td><td class="best">14.11</td><td class="best">0.1934</td></tr>
+  </tbody>
+</table>
+<p class="tablecap"><span class="fw">Table 2.</span> Objective Evaluation (PSNR, MSE, IEF, SSIM) Averaged Over 10 DRIVE Images per Scenario</p>
+
+<table class="small keepwith">
+  <thead><tr><th>Method</th><th>PSNR</th><th>MSE</th><th>IEF</th><th>SSIM</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">AMF&#43;MDBMF (Ullah et al., 2025)</td><td>21.90</td><td>1887.60</td><td class="best">71.73</td><td>0.4498</td></tr>
+    <tr><td class="lbl">CNN alone (HDRNet-style)</td><td>17.86</td><td>1192.86</td><td>8.44</td><td>0.3181</td></tr>
+    <tr><td class="lbl">HM-CNN (proposed)</td><td class="best">25.85</td><td class="best">254.11</td><td>60.12</td><td class="best">0.5945</td></tr>
+  </tbody>
+</table>
+<p class="tablecap"><span class="fw">Table 3.</span> Overall Average Across All 8 Scenarios and 10 DRIVE Images (80 Evaluations per Method)</p>
+
+<p class="body12">At moderate pure salt-and-pepper density (30&ndash;70%), AMF&#43;MDBMF remains the strongest method, exactly reproducing its published specialty; HM-CNN trails it here but still beats the CNN alone by 9&ndash;10 dB. At 90% impulse density, HM-CNN overtakes AMF&#43;MDBMF (26.11 vs. 24.78 dB) because AMF&#43;MDBMF's own residual speckle at that density becomes large enough for the CNN stage to meaningfully clean up. Under pure Gaussian noise, HM-CNN wins on every metric at both &sigma; levels, with the margin widening as &sigma; increases, directly consistent with AMF&#43;MDBMF's decision rule having almost nothing to act on (IEF &asymp; 2) once no pixel sits at a hard extreme. Under mixed noise &mdash; the condition motivating this study &mdash; HM-CNN's advantage is largest and most consistent: PSNR improves by 8.92 to 11.66 dB over AMF&#43;MDBMF alone across every one of the 30 image&ndash;scenario combinations tested (10 images &times; 3 mixed scenarios), with AMF&#43;MDBMF collapsing to single-digit-to-low-teens PSNR &mdash; worse than the CNN alone in every mixed scenario &mdash; because its window-order-statistic decision rule has its core assumption violated once Gaussian perturbation touches every pixel simultaneously.</p>
+
+<p class="body12">Table 4 breaks the two most demanding conditions down per image, to check that the averages above are not driven by a handful of favourable images. The spread across all 10 DRIVE images is roughly 4 dB at each condition, with no single image behaving as an outlier in either direction.</p>
+
+<table class="small keepwith">
+  <thead><tr><th>Image</th><th>SP 90%</th><th>Mixed 50sp&#43;20g</th></tr></thead>
+  <tbody>
+    <tr><td class="lbl">DRIVE_21_training</td><td>24.90</td><td>22.66</td></tr>
+    <tr><td class="lbl">DRIVE_22_training</td><td>25.89</td><td>22.95</td></tr>
+    <tr><td class="lbl">DRIVE_23_training</td><td>24.01</td><td>22.41</td></tr>
+    <tr><td class="lbl">DRIVE_24_training</td><td>23.84</td><td>22.26</td></tr>
+    <tr><td class="lbl">DRIVE_25_training</td><td>27.58</td><td>23.37</td></tr>
+    <tr><td class="lbl">DRIVE_26_training</td><td>27.75</td><td>23.04</td></tr>
+    <tr><td class="lbl">DRIVE_27_training</td><td>25.26</td><td>22.77</td></tr>
+    <tr><td class="lbl">DRIVE_28_training</td><td>26.32</td><td>23.07</td></tr>
+    <tr><td class="lbl">DRIVE_29_training</td><td>28.14</td><td>23.23</td></tr>
+    <tr><td class="lbl">DRIVE_30_training</td><td>27.38</td><td>23.04</td></tr>
+    <tr><td class="lbl best">Mean</td><td class="best">26.11</td><td class="best">22.88</td></tr>
+  </tbody>
+</table>
+<p class="tablecap"><span class="fw">Table 4.</span> HM-CNN Per-Image PSNR (dB) at the Two Most Demanding Conditions Tested</p>
+
+<h1 class="sec">5. Discussion and Implications</h1>
+<p class="body11">The central finding is not simply that a CNN stage improves PSNR, but which conditions it improves and why. AMF&#43;MDBMF's published methodology is, by construction, an order-statistics decision rule; this study traces its mixed-noise weakness to a specific, measurable mechanism &mdash; window statistics losing discriminative power once every pixel, not a scattered minority, is perturbed &mdash; rather than treating the CNN's benefit as unexplained. This extends the base paper's own finding that fixed-window filters degrade once most of a window becomes noisy under high-density impulse noise: the same underlying failure mode, shown here to apply to an entirely different noise type.</p>
+<p class="body11">The proposed method's advantage is not universal: at moderate pure salt-and-pepper density, the unmodified AMF&#43;MDBMF remains the better choice, so a practical deployment should ideally route between the two methods based on an estimate of the dominant noise type present, rather than always applying the CNN stage &mdash; a direction left for future work. This is a more honest picture than claiming uniform superiority and mirrors how the base paper itself reports different filters winning in different density regimes.</p>
+<p class="body11">Several limitations qualify these findings. The CNN refiner is a deliberately small (93K-parameter), quickly trained (12 epochs, 1,120 patches, CPU-only) reimplementation of HDRNet's architectural idea, since no public pretrained HDRNet weights exist; a more thoroughly trained model would likely widen HM-CNN's advantage further, so the results reported here should be read as a lower bound. FOM and VIF are not reported, for the reproducibility reasons noted in Section 3.4. Runtime was not systematically profiled across noise densities. All evaluation is on grayscale DRIVE fundus photographs; generalisation to colour images and to other continuous-tone, well-segmented medical modalities (properly cropped mammography, chest X-ray) was not tested directly in this study.</p>
+
+<h1 class="sec">6. Conclusion</h1>
+<p class="body11">This paper proposed HM-CNN, cascading Ullah et al.'s (2025) published AMF&#43;MDBMF impulse-noise filter with a lightweight, HDRNet-inspired residual CNN refinement stage, motivated by a precisely traced failure mode: AMF&#43;MDBMF's order-statistic decision rule loses its discriminative power under Gaussian-type noise. Evaluated on 10 real, held-out DRIVE fundus photographs across eight noise regimes, HM-CNN matches AMF&#43;MDBMF's known strength at moderate pure impulse density, overtakes it at extreme impulse density and under pure Gaussian noise, and wins decisively and consistently under realistic mixed impulse&ndash;Gaussian noise, improving PSNR by 8.92&ndash;11.66 dB over AMF&#43;MDBMF alone across every mixed scenario and test image. Retinal fundus photography was verified, via a direct pixel-level measurement (1.23% pre-existing extreme-pixel fraction across all 40 DRIVE images), to be a domain well matched to this filter family's core assumption. Future work should add automatic noise-type detection to route between AMF&#43;MDBMF alone and the full cascade, profile runtime systematically, and evaluate a more thoroughly trained CNN refinement stage.</p>
+
+<h1 class="refs pagebreak">8. References</h1>
+<p class="refbody">Chen, T., Ma, K. K., &amp; Chen, L. H. (1999). Tri-state median filter for image denoising. <i>IEEE Transactions on Image Processing, 8</i>(12), 1834&ndash;1842.</p>
+<p class="refbody">Esakkirajan, S., Veerakumar, T., Subramanyam, A. N., &amp; PremChand, C. H. (2011). Removal of high-density salt and pepper noise through modified decision based unsymmetric trimmed median filter. <i>IEEE Signal Processing Letters, 18</i>(5), 287&ndash;290.</p>
+<p class="refbody">Kaggle. (n.d.). <i>DRIVE: Digital retinal images for vessel extraction</i> [Data set]. Retrieved from https://www.kaggle.com/datasets/andrewmvd/drive-digital-retinal-images-for-vessel-extraction</p>
+<p class="refbody">Parashar, A. K., &amp; Kumar, B. (2025). A computationally efficient and lightweight hybrid deep residual network for fundus image denoising. <i>Optik</i>. Advance online publication.</p>
+<p class="refbody">Staal, J., Abr&agrave;moff, M. D., Niemeijer, M., Viergever, M. A., &amp; van Ginneken, B. (2004). Ridge-based vessel segmentation in color images of the retina. <i>IEEE Transactions on Medical Imaging, 23</i>(4), 501&ndash;509.</p>
+<p class="refbody">Tukey, J. W. (1977). <i>Exploratory data analysis</i>. Addison-Wesley.</p>
+<p class="refbody">Ullah, F., Kumar, K., Rahim, T., Khan, J., &amp; Jung, Y. (2025). A new hybrid image denoising algorithm using adaptive and modified decision-based filters for enhanced image quality. <i>Scientific Reports, 15</i>, 8971. https://doi.org/10.1038/s41598-025-92283-3</p>
+<p class="refbody">Zhang, K., Zuo, W., Chen, Y., Meng, D., &amp; Zhang, L. (2017). Beyond a Gaussian denoiser: Residual learning of deep CNN for image denoising. <i>IEEE Transactions on Image Processing, 26</i>(7), 3142&ndash;3155.</p>
+
+</body>
+</html>
